@@ -2,10 +2,10 @@ from crewai import Agent
 from tools import yt_tool
 from dotenv import load_dotenv
 import os
-
+from langchain_groq import ChatGroq
 load_dotenv()
-
 api_key=os.getenv("GROQ_API")
+llm=ChatGroq(api_key=api_key,model_name="whisper-large-v3")
 
 blog_researcher=Agent(
     role='Blog Researcher from Youtube Videos',
@@ -17,6 +17,7 @@ blog_researcher=Agent(
     ),
     tools=[yt_tool],
     allow_delegation=True,
+    llm=llm
 )
 
 blog_writer=Agent(
@@ -30,5 +31,6 @@ blog_writer=Agent(
         "discoveries to light in an accessible manner."
     ),
     tools=[yt_tool],
-    allow_delegation=False
+    allow_delegation=False,
+    llm=llm
 )
