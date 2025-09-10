@@ -2,6 +2,7 @@ from crewai import Crew,Process
 from agent import blog_researcher,blog_writer
 from task import research_task,write_task
 
+
 crew=Crew(
     agents=[blog_researcher,blog_writer],
     tasks=[research_task,write_task],
