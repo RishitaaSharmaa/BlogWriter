@@ -11,5 +11,6 @@ crew=Crew(
     max_rpm=100,
     share_crew=True
 )
+#Here we are targeting a specific topic
 result= crew.kickoff(inputs={'topic':'AI VS ML VS DL vs Data Science'})
 print(result)
